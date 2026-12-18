@@ -2,19 +2,19 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>مشهد اليوم | Movie Scene Puzzle</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0e15" />
+  <title>ع الماشي | لعبة بازل المشاهد المصرية</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <div class="app-shell">
-    <!-- الهيدر العلوي -->
     <header class="topbar">
       <div class="brand">
         <span class="logo-badge">🎬</span>
         <div>
-          <h1>مشهد اليوم</h1>
-          <p class="subtitle">رتّب اللقطة عشان تشوف الإفيه!</p>
+          <h1>ع الماشي</h1>
+          <p class="subtitle">رتّب اللقطة واكتشف المشهد المصري 🎞️</p>
         </div>
       </div>
       <div class="streak-pill" title="سلسلة الفوز المتتالية">
@@ -22,7 +22,6 @@
       </div>
     </header>
 
-    <!-- شريط الإحصائيات -->
     <section class="stats-bar">
       <div class="stat-box">
         <span class="stat-label">المشهد</span>
@@ -42,20 +41,16 @@
       </div>
     </section>
 
-    <!-- منطقة اللعب الرئيسية -->
     <main class="stage-card">
       <div class="scene-meta">
         <span id="difficulty-badge" class="tag">3×3</span>
         <span id="hint-text" class="hint-text">اضغط على مربعين لتبديل أماكنهم</span>
       </div>
 
-      <!-- حاوية اللغز أو المشهد عند التشغيل -->
       <div class="stage-viewport" id="stage-viewport">
-        <!-- شبكة اللغز -->
         <div id="puzzle-grid" class="puzzle-grid"></div>
         <img id="solved-reveal" class="solved-reveal hidden" alt="الصورة الكاملة بعد حل البازل" />
 
-        <!-- طبقة تشغيل الفيديو / المشهد بعد الحل -->
         <div id="playback-layer" class="playback-layer hidden">
           <iframe id="youtube-player" class="hidden" title="مشهد الفيلم من يوتيوب" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
           <video id="scene-video" playsinline controls class="hidden"></video>
@@ -63,11 +58,9 @@
           <div id="quote-banner" class="quote-banner"></div>
         </div>
 
-        <!-- كانفاس الاحتفال -->
         <canvas id="confetti-canvas" class="confetti-canvas"></canvas>
       </div>
 
-      <!-- أزرار التحكم أثناء اللعب -->
       <div id="play-controls" class="controls-row">
         <button id="hint-btn" class="btn btn-secondary" type="button">👁️ تلميح سريع</button>
         <button id="skip-btn" class="btn btn-secondary" type="button">⏭️ تخطي البازل</button>
@@ -78,7 +71,6 @@
         </label>
       </div>
 
-      <!-- كارت النتيجة بعد الحل (مستوحى من ع الدائري) -->
       <div id="win-panel" class="win-panel hidden">
         <div class="win-header">
           <span id="win-message" class="win-badge">✨ حليت المشهد!</span>
@@ -93,7 +85,6 @@
       </div>
     </main>
 
-    <!-- نافذة التلميح المصغرة -->
     <div id="preview-toast" class="preview-toast hidden">
       <span>الصورة الكاملة:</span>
       <img id="preview-img" alt="تلميح المشهد" />
