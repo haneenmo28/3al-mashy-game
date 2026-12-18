@@ -316,7 +316,7 @@ function onPuzzleSolved() {
   movieTitleReveal.textContent = scene.title;
     winMessage.textContent = "✨ اكتمل البازل!";
   nextBtn.textContent = !customScene && currentIndex === SCENES.length - 1
-    ? "العب من جديد 🔁"
+        ? "جولة جديدة 🔁"
     : "المشهد التالي ⬅️";
 
   // ومضة سريعة على المربعات وبعدها يشتغل المشهد
