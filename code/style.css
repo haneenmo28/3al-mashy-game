@@ -1,0 +1,397 @@
+:root {
+  --bg: #12131a;
+  --card: #1b1d27;
+  --card-soft: #252836;
+  --text: #f5f6fa;
+  --muted: #9da3b4;
+  --primary: #ffb703;
+  --primary-dark: #e09f00;
+  --accent: #3a86ff;
+  --success: #2ec4b6;
+  --border: rgba(255, 255, 255, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+  background: radial-gradient(circle at top, #1f2233 0%, var(--bg) 65%);
+  color: var(--text);
+  display: flex;
+  justify-content: center;
+  padding: 16px;
+}
+
+.app-shell {
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* الهيدر */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--card-soft);
+  border: 1px solid var(--border);
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.subtitle {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.streak-pill {
+  background: rgba(255, 183, 3, 0.14);
+  border: 1px solid rgba(255, 183, 3, 0.4);
+  color: var(--primary);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+/* الإحصائيات */
+.stats-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.stat-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 8px 6px;
+  text-align: center;
+}
+
+.stat-box.highlight {
+  border-color: rgba(46, 196, 182, 0.45);
+  background: rgba(46, 196, 182, 0.1);
+}
+
+.stat-label {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+
+.stat-box strong {
+  font-size: 15px;
+}
+
+/* بطاقة اللعب */
+.stage-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+.scene-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tag {
+  background: var(--card-soft);
+  color: var(--primary);
+  padding: 4px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.hint-text {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* حاوية الصورة والفيديو */
+.stage-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #0d0e14;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.puzzle-grid {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  direction: ltr;
+  gap: 3px;
+  padding: 3px;
+  background: #0d0e14;
+}
+
+.tile {
+  position: relative;
+  border-radius: 6px;
+  cursor: pointer;
+  background-repeat: no-repeat;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, opacity 0.16s ease;
+  user-select: none;
+  border: 2px solid transparent;
+}
+
+.tile:active {
+  transform: scale(0.95);
+}
+
+.tile.selected {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(255, 183, 3, 0.35), 0 8px 18px rgba(0, 0, 0, 0.5);
+  transform: scale(0.96);
+  z-index: 2;
+}
+
+.tile.correct-flash {
+  animation: pulseTile 0.35s ease;
+}
+
+@keyframes pulseTile {
+  0% { transform: scale(1); }
+  50% { transform: scale(0.95); filter: brightness(1.3); }
+  100% { transform: scale(1); }
+}
+
+/* طبقة الفيديو */
+.playback-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.35s ease;
+}
+
+.playback-layer video,
+.playback-layer canvas,
+.playback-layer iframe {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.playback-layer iframe {
+  border: 0;
+}
+
+.solved-reveal {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+}
+
+.solved-reveal.is-revealing {
+  animation: solvedImageReveal 1.05s ease-in-out forwards;
+}
+
+@keyframes solvedImageReveal {
+  0% { opacity: 0; transform: scale(1); }
+  12% { opacity: 1; transform: scale(1); }
+  58% { opacity: 1; transform: scale(1.025); }
+  100% { opacity: 0; transform: scale(1.07); }
+}
+
+.quote-banner {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  right: 10px;
+  background: rgba(12, 13, 20, 0.82);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 183, 3, 0.45);
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 10px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.confetti-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* الأزرار */
+.controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.btn {
+  border: none;
+  border-radius: 11px;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s ease, opacity 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: 1 1 auto;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #12131a;
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+}
+
+.btn-secondary {
+  background: var(--card-soft);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.btn-accent {
+  background: rgba(58, 134, 255, 0.16);
+  color: #7eb0ff;
+  border: 1px solid rgba(58, 134, 255, 0.35);
+}
+
+/* كارت الفوز */
+.win-panel {
+  background: rgba(46, 196, 182, 0.1);
+  border: 1px solid rgba(46, 196, 182, 0.4);
+  border-radius: 14px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: fadeIn 0.3s ease;
+}
+
+.win-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.win-badge {
+  color: var(--success);
+  font-weight: 800;
+  font-size: 15px;
+}
+
+.movie-title {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.win-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.copy-feedback {
+  margin: 0;
+  font-size: 12px;
+  color: var(--success);
+  text-align: center;
+}
+
+/* التلميح */
+.preview-toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--card-soft);
+  border: 1px solid var(--primary);
+  border-radius: 14px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+  z-index: 20;
+}
+
+.preview-toast span {
+  font-size: 12px;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.preview-toast img {
+  width: 220px;
+  border-radius: 8px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
