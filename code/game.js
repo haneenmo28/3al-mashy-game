@@ -314,7 +314,7 @@ function onPuzzleSolved() {
 
   const scene = getActiveScene();
   movieTitleReveal.textContent = scene.title;
-  winMessage.textContent = "✨ حليت المشهد!";
+    winMessage.textContent = "✨ اكتمل البازل!";
   nextBtn.textContent = !customScene && currentIndex === SCENES.length - 1
     ? "العب من جديد 🔁"
     : "المشهد التالي ⬅️";
@@ -342,9 +342,9 @@ function onPuzzleSkipped() {
   isSolved = true;
   clearInterval(timerId);
   const scene = getActiveScene();
-  movieTitleReveal.textContent = `${scene.title} — تخطيتي البازل، بدون نقاط`;
+    movieTitleReveal.textContent = `${scene.title} — تم تخطي البازل بدون نقاط`;
   roundScoreLabel.textContent = "+0 نقطة";
-  winMessage.textContent = "⏭️ تخطيتي البازل";
+    winMessage.textContent = "⏭️ تم تخطي البازل";
   playControls.classList.add("hidden");
   winPanel.classList.remove("hidden");
   playbackLayer.classList.remove("hidden");
